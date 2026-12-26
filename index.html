@@ -1,19 +1,341 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Canaí Entregas — cana para caldo em Cuiabá</title>
-<meta name="description" content="Canaí Entregas: entrega de feixes de cana para lanchonetes e caldo de cana em Cuiabá e Várzea Grande.">
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canaí, entrega de cana</title>
+<meta name="claude:search" content="Site do Canaí, entrega de feixes de cana para lanchonetes em Cuiabá e Várzea Grande. O cliente conhece o serviço, compara os feixes P, M e bruto, assiste a uma conversa animada no celular com o carro chegando na lanchonete, vê o mapa de calor das entregas e chama no WhatsApp. Visual em verde escuro, verde-limão e amarelo.">
+<meta name="description" content="Cana limpa e amarrada em feixes, entregue na sua lanchonete em Cuiabá e Várzea Grande. Peça pelo WhatsApp.">
+<meta name="theme-color" content="#0B2E1A">
+<meta property="og:title" content="Canaí. Cana limpa, entrega certa.">
+<meta property="og:description" content="Feixes de cana entregues na sua lanchonete em Cuiabá e Várzea Grande.">
+<link rel="icon" href="img/logo.webp">
+<link rel="preload" href="fonts/outfit-800.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-*{box-sizing:border-box;margin:0}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0F1813;color:#EAF2EC;min-height:100vh;display:flex;flex-direction:column}
-main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 24px;background:radial-gradient(circle at 50% 30%,#1E5631 0%,#0F1813 70%)}
-img{width:180px;height:auto;margin-bottom:28px}h1{font-size:clamp(28px,6vw,44px);font-weight:800;letter-spacing:-.02em}
-p{max-width:520px;margin-top:14px;font-size:17px;line-height:1.55;color:#B9CDBF}
-.c{margin-top:32px;display:grid;gap:10px;font-size:15px;color:#D7E6DB}
-footer{padding:20px;text-align:center;font-size:13px;color:#7F9787}a{color:#7FD99A}
-</style></head><body>
-<main><img src="logo.png" alt="Canaí">
-<h1>Canaí Entregas</h1>
-<p>Entregamos feixes de cana fresca para lanchonetes e pontos de caldo de cana em Cuiabá e região, com rota diária e confirmação de pedido pelo WhatsApp.</p>
-<div class="c"><span>Cuiabá · Mato Grosso · Brasil</span><span>canaientregascgb@gmail.com</span></div>
+@font-face{font-family:Outfit;font-weight:300;font-display:swap;src:url(fonts/outfit-300.woff2)}@font-face{font-family:Outfit;font-weight:500;font-display:swap;src:url(fonts/outfit-500.woff2)}@font-face{font-family:Outfit;font-weight:800;font-display:swap;src:url(fonts/outfit-800.woff2)}@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fonts/inter-400.woff2)}
+:root{color-scheme:light;--mata:#0B2E1A;--cana:#1E5631;--limao:#8CC63F;--sol:#F2B233;--bg:#F4F3EA;--ink:#0B2E1A;--sub:#3F5A49;--linha:#D3DCCB;--mola:cubic-bezier(.16,1,.3,1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0E2015;--ink:#EDF4E9;--sub:#B9CDBE;--linha:#29432F}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0E2015;--ink:#EDF4E9;--sub:#B9CDBE;--linha:#29432F}
+*{box-sizing:border-box;min-width:0;margin:0}html{scroll-padding-top:84px;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:18px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,canvas{display:block;max-width:100%;height:auto}
+.w{max-width:1240px;margin-inline:auto;padding-inline:max(20px,4vw)}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif}
+h2{font-weight:300;font-size:clamp(38px,5.6vw,68px);line-height:1.02;letter-spacing:-.025em;text-wrap:balance}h2 b{font-weight:800;display:block}
+h3{font-weight:800;font-size:26px;line-height:1.15}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:58px;padding:0 28px;border:0;border-radius:18px;font:500 18px Outfit,sans-serif;text-decoration:none;cursor:pointer;transition:transform .35s var(--mola),background .25s}
+.bt:hover{transform:translateY(-3px)}.bt:active{transform:scale(.97)}
+.bt svg,.ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.b1{background:var(--limao);color:var(--mata)}.b1:hover{background:#9DD64E}.b2{background:rgba(255,255,255,.13);color:#fff}.b2:hover{background:rgba(255,255,255,.22)}.b3{background:var(--mata);color:#fff}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
+.pula{position:absolute;left:-999px}.pula:focus{left:12px;top:12px;z-index:99;background:#fff;color:#0B2E1A;padding:12px}
+</style>
+</head>
+<body>
+<a class="pula" href="#pedido">Ir para o contato</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 20l1.300-4A8 8 0 1 1 8.300 19z"/><path d="M9 9.500c.3 2.800 2.500 5 5.300 5.300"/></symbol>
+<symbol id="i-des" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+<symbol id="i-cop" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.500"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+<symbol id="i-got" viewBox="0 0 24 24"><path d="M12 3c4 4.800 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6.200 6-11z"/><path d="M9 14.500a3 3 0 0 0 3 3"/></symbol>
+<symbol id="i-fei" viewBox="0 0 24 24"><path d="M3 8h18M3 12h18M3 16h18M9 5.500v13M15 5.500v13"/></symbol>
+<symbol id="i-por" viewBox="0 0 24 24"><path d="M4 10l1.500-5h13L20 10M4 10a2.700 2.700 0 0 0 5.300 0 2.700 2.700 0 0 0 5.400 0A2.700 2.700 0 0 0 20 10M5.500 13v7h13v-7M10 20v-4.500h4V20"/></symbol>
+<symbol id="i-mai" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+<symbol id="i-rep" viewBox="0 0 24 24"><path d="M4.500 12a7.500 7.500 0 1 0 2.400-5.500L4.500 8.700M4.500 4v4.700h4.700"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21c4.500-5 6.500-8.300 6.500-11.300a6.500 6.500 0 0 0-13 0C5.500 12.700 7.500 16 12 21z"/><circle cx="12" cy="9.700" r="2.300"/></symbol>
+</defs></svg>
+
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:20;color:#fff;transition:background .3s,transform .45s var(--mola)}
+.nav.on{background:var(--mata)}.nav.up{transform:translateY(-100%)}.nav:focus-within{transform:none}
+.nav .w{display:flex;align-items:center;gap:26px;height:80px}
+.mar{display:flex;align-items:center;gap:14px}.mar img:first-child{width:104px}.mar img:last-child{width:112px;margin-top:4px}.nav a:first-child{margin-right:auto}
+.nav .l{color:#E3EEE2;text-decoration:none;font:500 17px Outfit,sans-serif;padding:12px 0;background:linear-gradient(var(--limao),var(--limao)) 0 34px/0 2px no-repeat;transition:background-size .4s var(--mola)}.nav .l:hover{background-size:100% 2px}
+.nav .bt{min-height:48px;padding:0 20px;font-size:17px;border-radius:15px}
+@media(max-width:1080px){.nav .l{display:none}}@media(max-width:860px){.nav .w{height:70px}.mar{gap:9px}.mar img:first-child{width:74px}.mar img:last-child{width:82px}.nav .bt{padding:0 15px;font-size:15px;gap:8px}}
+.hero{position:relative;background:var(--mata);color:#fff;overflow:hidden;isolation:isolate;min-height:min(100svh,920px);display:flex;align-items:center}
+.hero .tex{position:absolute;inset:-60px 0;background:url(img/textura.webp) 0 0/320px;opacity:.2;z-index:-3}
+.hero .on{position:absolute;left:-2%;width:104%;bottom:-2px;height:46%;z-index:-2}
+.hero .w{width:100%;padding-block:120px 200px}
+.hero .tx{width:min(47%,600px)}
+.hero h1{font-weight:300;font-size:clamp(50px,6.7vw,98px);line-height:.95;letter-spacing:-.035em}.hero h1 b{display:block;font-weight:800;color:var(--limao);white-space:nowrap}
+.hero h1 i{font-style:normal;display:inline-block;white-space:pre}
+.hero p{font-size:clamp(18px,1.500vw,21px);color:#DCE9DD;margin:26px 0 32px;max-width:27em}
+.carro{position:absolute;right:max(-60px,calc(50vw - 900px));bottom:2%;width:min(61vw,930px);z-index:-1}
+.carro img{width:100%}
+@media(max-width:860px){.hero{min-height:0}.hero .w{padding-block:104px 0}.hero .tx{width:100%}.hero h1{font-size:clamp(46px,13.500vw,76px)}.hero p{margin:20px 0 26px}.carro{position:relative;right:auto;bottom:auto;width:118vw;max-width:720px;left:50%;margin:-14px 0 12px -59vw}.hero{flex-direction:column;align-items:stretch}.hero .on{height:34%}}
+@media(min-width:611px) and (max-width:860px){.carro{margin-left:-360px}}
+</style>
+<header class="nav" id="nav"><div class="w">
+<a class="mar" href="#topo" aria-label="Canaí, voltar ao início"><img src="img/marca-carro.webp" alt="" width="420" height="216"><img src="img/marca-nome.webp" alt="Canaí" width="420" height="109"></a>
+<a class="l" href="#cana">A cana</a><a class="l" href="#feixes">Feixes</a><a class="l" href="#como">Como funciona</a><a class="l" href="#onde">Onde entregamos</a><a class="l" href="#duvidas">Dúvidas</a>
+<a class="bt b1" href="#pedido"><svg><use href="#i-zap"/></svg>Pedir cana</a>
+</div></header>
+<main id="topo">
+<section class="hero" id="hero">
+<div class="tex"></div>
+<svg class="on" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true"><path class="o1" d="M-40 190C240 40 520 60 780 120S1200 170 1480 20V460H-40Z" fill="#1E5631"/><path class="o2" d="M-40 262C260 130 540 140 800 190S1220 225 1480 92V460H-40Z" fill="#8CC63F"/><path class="o3" d="M-40 330C280 225 560 222 820 252S1230 278 1480 170V460H-40Z" fill="#F2B233"/></svg>
+<div class="w"><div class="tx">
+<h1 aria-label="Cana limpa, entrega certa."><span class="ln" aria-hidden="true">Cana limpa,</span> <b class="ln" aria-hidden="true">entrega certa.</b></h1>
+<p>A cana do seu caldo chega limpa, amarrada em feixes e na porta da sua lanchonete. Em toda Cuiabá e Várzea Grande.</p>
+<div class="acoes"><a class="bt b1" href="#pedido"><svg><use href="#i-zap"/></svg>Quero receber cana</a><a class="bt b2" href="#como"><svg><use href="#i-des"/></svg>Como funciona</a></div>
+</div></div>
+<div class="carro" id="carro"><img src="img/carro.webp" srcset="img/carro-p.webp 900w, img/carro.webp 1600w" sizes="(max-width:860px) 118vw, 61vw" width="1600" height="1150" alt="Carro de entrega do Canaí carregado de feixes de cana" fetchpriority="high"></div>
+</section>
+
+<style>
+.faixa{background:var(--limao);color:var(--mata);overflow:hidden;padding:20px 0;font:800 clamp(24px,3vw,38px)/1.1 Outfit,sans-serif;letter-spacing:-.01em}
+.faixa div{display:flex;width:max-content;animation:corre 34s linear infinite}.faixa:hover div{animation-play-state:paused}
+.faixa span{display:flex;align-items:center;white-space:nowrap}.faixa span::after{content:"";width:34px;height:20px;margin:0 34px;background:var(--cana);border-radius:100% 0;transform:rotate(-14deg)}
+@keyframes corre{to{transform:translateX(-50%)}}
+.cal{padding-block:clamp(80px,11vw,160px);overflow:hidden}
+.cal .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,80px);align-items:center}
+.copo{position:relative;display:grid;place-items:center}
+.copo i{position:absolute;width:min(84%,500px);aspect-ratio:1;border-radius:50%;background:var(--limao);top:9%}
+.copo img{position:relative;width:min(100%,600px)}
+.van{list-style:none;padding:0;margin-top:44px}
+.van li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:22px;padding:24px 0;border-top:1px solid var(--linha)}
+.van .ic{width:64px;height:64px;padding:17px;border-radius:20px;background:var(--cana);color:#fff}.van li:nth-child(2) .ic{background:var(--sol);color:var(--mata)}.van li:nth-child(3) .ic{background:var(--limao);color:var(--mata)}
+.van p{color:var(--sub);margin-top:4px}
+@media(max-width:860px){.cal .w{grid-template-columns:minmax(0,1fr)}.copo{order:2}.copo img{width:min(100%,440px)}.van{margin-top:32px}}
+</style>
+<div class="faixa" aria-hidden="true"><div id="faixa"></div></div>
+<section class="cal" id="cana"><div class="w">
+<div class="copo" id="copo"><i></i><img src="img/copo.webp" width="1000" height="1000" alt="Copo de caldo de cana com limão ao lado de pedaços de cana" loading="lazy"></div>
+<div><h2 class="rv">Você cuida do caldo. <b>A cana é com a gente.</b></h2>
+<ul class="van">
+<li class="rv"><svg class="ic"><use href="#i-got"/></svg><div><h3>Limpa</h3><p>Sua equipe não perde a manhã raspando cana antes de atender.</p></div></li>
+<li class="rv"><svg class="ic"><use href="#i-fei"/></svg><div><h3>Em feixes</h3><p>Amarrada e separada pelo tamanho da cana. Você pede só o que vai usar.</p></div></li>
+<li class="rv"><svg class="ic"><use href="#i-por"/></svg><div><h3>Na sua porta</h3><p>O nosso carro passa na lanchonete e deixa a cana com você.</p></div></li>
+</ul></div>
+</div></section>
+
+<style>
+.fei{padding-block:0 clamp(80px,10vw,140px)}
+.fx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:48px}
+.fx article{border-radius:34px;padding:30px;color:#0B2E1A;overflow:hidden}
+.fx article:nth-child(1){background:var(--limao)}.fx article:nth-child(2){background:var(--sol)}.fx article:nth-child(3){background:#D9CBA8}
+.fx .im{margin:-12px -30px 8px}.fx .im img{width:100%;transition:transform .7s var(--mola)}.fx article:hover .im img{transform:scale(1.06) rotate(-2deg)}
+.fx h3{font-size:32px}.fx p{margin-top:6px}.fx dl{display:flex;gap:26px;margin-top:16px}.fx dt{font-size:14px}.fx dd{margin:0;font:800 24px Outfit,sans-serif}
+.reg{margin-top:22px;color:var(--sub);max-width:44em}
+@media(max-width:860px){.fx{grid-template-columns:minmax(0,1fr);margin-top:34px}}
+@media(min-width:861px) and (max-width:1020px){.fx article{padding:22px}.fx .im{margin-inline:-22px}}
+</style>
+<section class="fei" id="feixes"><div class="w">
+<h2 class="rv">O feixe certo <b>para a sua moenda</b></h2>
+<div class="fx" id="fx"></div>
+<p class="reg rv">O que muda de um feixe para o outro é o tamanho das canas.</p>
+</div></section>
+
+<style>
+.como{overflow:hidden;background:var(--sol);color:#0B2E1A;border-radius:clamp(60px,12vw,190px) 0 0 0;position:relative}
+.como .w{padding-block:clamp(72px,8vw,110px) clamp(50px,6vw,90px)}
+.cen{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0 20px;align-items:end}
+.cen .tx{align-self:start;position:relative;z-index:3}
+.pas{list-style:none;padding:0;display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.pas li{display:flex;align-items:center;gap:10px;font:500 18px Outfit,sans-serif;padding:10px 18px 10px 10px;border-radius:99px;background:rgba(11,46,26,.09);transition:background .4s,color .4s}
+.pas svg{width:36px;height:36px;padding:8px;border-radius:50%;background:rgba(11,46,26,.12);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pas li.at{background:#0B2E1A;color:#fff}.pas li.at svg{background:var(--limao);color:#0B2E1A}
+.loja{position:relative;grid-column:1;margin:10px -4% 0 -7%;aspect-ratio:1700/1130}
+.loja img.l{position:absolute;inset:0;width:100%;height:100%}.loja .l2{transition:opacity .5s}
+.vem{position:absolute;width:47%;left:38%;top:38.500%;z-index:1}
+.sel2{position:absolute;left:3%;top:86%;z-index:2;display:flex;align-items:center;gap:10px;background:#0B2E1A;color:#fff;font:800 19px Outfit,sans-serif;padding:11px 20px 11px 11px;border-radius:99px;white-space:nowrap;box-shadow:0 12px 26px rgba(11,46,26,.28)}.sel2 svg{width:32px;height:32px;padding:6px;border-radius:50%;background:var(--limao);color:#0B2E1A;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.cel{grid-column:2;grid-row:1/3;position:relative;z-index:2;width:min(100%,470px);aspect-ratio:2/3;justify-self:end;align-self:center}
+.cel>img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pl{position:absolute;left:0;top:0;width:1000px;height:1500px;transform-origin:0 0}
+.tela{position:absolute;left:0;top:0;width:360px;height:771.75px;transform-origin:0 0;transform:matrix3d(1.6004769,-0.11262139,0,-8.205933e-05,0.078127158,1.7077342,0,1.2918583e-05,0,0,1,0,166.0676,106.0713,0,1);border-radius:52px;overflow:hidden;background:#EFE9DD;color:#17241b;font:17px/1.36 Inter,sans-serif}
+.tt{position:absolute;inset:0 0 auto;height:118px;background:#1E5631;color:#fff;z-index:3;padding:57px 18px 0;display:flex;gap:11px;align-items:center}.tt b{font:600 19px/1.1 Outfit,sans-serif;display:block}.tt span{font-size:13px;color:#D2E6D5}.tt img{width:44px;height:44px;border-radius:50%}
+.hr{position:absolute;z-index:4;left:36px;right:30px;top:16px;display:flex;justify-content:space-between;color:#fff;font:600 16px Inter,sans-serif}
+.cv{position:absolute;inset:118px 0 0;padding:14px 12px 0}
+.cv>*{margin-bottom:9px}.dia{width:max-content;margin-inline:auto;background:#fff;border-radius:9px;padding:4px 11px;font-size:13px;color:#4d5b52}
+.bo{width:max-content;max-width:286px;border-radius:18px;padding:11px 14px 7px;box-shadow:0 1px 1px rgba(0,0,0,.1);transform-origin:0 100%}.bo i{display:block;text-align:right;font-style:normal;font-size:12px;color:#5b6a60;margin-top:1px}.bo.e{margin-left:auto;background:#D3F0BC;border-bottom-right-radius:5px;transform-origin:100% 100%}.bo.b{background:#fff;border-bottom-left-radius:5px}
+.bo.f{padding:6px 6px 7px}.bo.f img{width:244px;height:138px;object-fit:cover;object-position:50% 55%;border-radius:13px;background:var(--limao);margin-bottom:6px}.bo.f p{padding:0 8px}.bo.f i{padding-right:8px}
+.op{display:grid;gap:6px;width:286px}.op span{position:relative;display:block;text-align:center;background:#fff;border-radius:13px;padding:10px;color:#1E6B3A;font:500 17px Outfit,sans-serif;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.dg{position:absolute;left:14px;display:flex;gap:5px;background:#fff;border-radius:16px;padding:14px;width:max-content}.dg i{width:8px;height:8px;border-radius:50%;background:#8a978f;animation:pi 1s infinite}.dg i:nth-child(2){animation-delay:.15s}.dg i:nth-child(3){animation-delay:.3s}@keyframes pi{40%{transform:translateY(-5px)}}
+.toq{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:rgba(30,86,49,.32);border:2px solid #1E5631}
+.rod{display:flex;align-items:center;gap:18px;margin-top:22px;font-size:15px}.rod .bt{min-height:48px;padding:0 20px;font-size:16px}
+@media(max-width:860px){.cen{grid-template-columns:minmax(0,1fr)}.cel{grid-column:1;grid-row:auto;justify-self:center;width:min(84%,310px);margin-top:18px}.loja{grid-row:3;margin:-4px -7% 0 -9%}.pas{gap:7px}.pas li{font-size:16px;padding:7px 14px 7px 7px}.pas svg{width:32px;height:32px;padding:7px}.sel2{font-size:15px;padding:8px 14px 8px 8px}.sel2 svg{width:26px;height:26px;padding:5px}}
+</style>
+<section class="como" id="como"><div class="w"><div class="cen" id="cen">
+<div class="tx"><h2>A gente pergunta, <b>você só responde</b></h2>
+<ol class="pas" id="pas"><li><svg><use href="#i-zap"/></svg>Mensagem no WhatsApp</li><li><svg><use href="#i-ok"/></svg>Você confirma</li><li><svg><use href="#i-por"/></svg>A cana chega</li></ol></div>
+<div class="loja" id="loja"><img class="l" src="img/loja.webp" width="1700" height="1130" alt="" loading="lazy"><img class="l l2" id="loja2" src="img/loja2.webp" width="1700" height="1130" alt="Lanchonete com três feixes de cana entregues na porta" loading="lazy"><img class="vem" id="vem" src="img/carro-p.webp" width="900" height="647" alt="Carro do Canaí parado em frente à lanchonete" loading="lazy"><div class="sel2" id="sel2"><svg><use href="#i-ok"/></svg>Cana entregue</div></div>
+<div class="cel" id="cel"><img src="img/corpo.webp" width="1000" height="1500" alt="" loading="lazy">
+<div class="pl" id="pl"><div class="tela" role="img" aria-label="Conversa de exemplo: o Canaí pergunta se o cliente quer cana amanhã, ele responde que sim, o pedido é confirmado e no dia seguinte a cana chega">
+<div class="hr"><span>9:41</span><svg width="56" height="15" fill="#fff"><rect y="9" width="3.500" height="5" rx="1"/><rect x="5" y="6" width="3.500" height="8" rx="1"/><rect x="10" y="3" width="3.500" height="11" rx="1"/><rect x="15" width="3.500" height="14" rx="1"/><rect x="28" y="1" width="25" height="12" rx="4" fill="none" stroke="#fff" stroke-opacity=".6"/><rect x="30" y="3" width="18" height="8" rx="2"/></svg></div>
+<div class="tt"><img src="img/logo.webp" alt=""><div><b>Canaí</b><span>Entrega de cana</span></div></div>
+<div class="cv" id="cv"><div class="dia">Hoje</div>
+<div class="bo b" id="c1">Oi, Zé! Aqui é o Canaí. Vai querer cana amanhã?<i>17:20</i></div>
+<div class="op" id="c2"><span id="sim">Sim, o de sempre<b class="toq" id="toq"></b></span><span>Mudar o pedido</span><span>Amanhã não</span></div>
+<div class="bo e" id="c3">Sim, o de sempre<i>17:21</i></div>
+<div class="bo b" id="c4">Anotado! 3 feixes P para amanhã, na Lanchonete do Zé.<i>17:21</i></div>
+<div id="c5"><div class="dia" style="margin-bottom:9px">No dia seguinte</div><div class="bo b f"><img src="img/carro-p.webp" alt=""><p>Sua cana chegou!</p><i>08:10</i></div></div>
+</div><div class="dg" id="dg"><i></i><i></i><i></i></div>
+</div></div>
+<img src="img/vidro.webp" width="1000" height="1500" alt="" loading="lazy"></div>
+</div><div class="rod"><button class="bt b3" id="rep" type="button"><svg><use href="#i-rep"/></svg>Ver de novo</button><span>Conversa de exemplo.</span></div></div></section>
+
+<style>
+.onde{background:#143E24;color:#fff;padding-top:clamp(80px,9vw,130px);overflow:hidden;position:relative;isolation:isolate}
+.onde h2{font-size:clamp(46px,9.500vw,136px);line-height:.94}.onde h2 span,.onde h2 b{display:block}.onde h2 b{color:var(--limao)}
+.gd{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px clamp(20px,4vw,60px);margin-top:clamp(20px,3vw,44px)}
+.mapa{position:relative;margin:0 0 0 -4%;aspect-ratio:1500/1212;z-index:1}.mapa img{position:absolute;inset:0;width:100%;height:100%}
+.mapa span{position:absolute;transform:translate(-50%,-50%);font:800 clamp(13px,1.300vw,18px)/1 Outfit,sans-serif;color:#fff;text-shadow:0 0 7px #0B2E1A,0 0 3px #0B2E1A;white-space:nowrap}
+.leg{position:relative;z-index:3;display:flex;align-items:center;gap:12px;font-size:15px;color:#DCE9DD}.osm{position:relative;z-index:3;color:#C9DBCC;font-size:13px}.leg i{width:150px;height:10px;border-radius:9px;background:linear-gradient(90deg,#50AF3C,#8CC63F,#EBBE33,#F08228,#E24826)}
+.dir p{font-size:20px;color:#E0ECE1;max-width:26em;margin-bottom:26px}.dir p b{color:#fff}
+.est{position:relative;height:clamp(150px,21vw,300px);margin-top:clamp(-250px,-15vw,-40px)}.est svg{position:absolute;inset:0;width:100%;height:100%}
+.est img{position:absolute;width:clamp(230px,38vw,600px);right:max(-10px,calc(50vw - 780px));bottom:9%;z-index:2}
+@media(max-width:860px){.gd{grid-template-columns:minmax(0,1fr)}.mapa{margin:0 -5%}.dir{order:-1}.est{margin-top:10px;height:230px}.est img{width:min(74vw,420px);right:-8px}}
+</style>
+<section class="onde" id="onde"><div class="w"><h2 id="cid"><span>Cuiabá e</span><b>Várzea Grande</b></h2>
+<div class="gd"><div><div class="mapa" id="mapa" role="img" aria-label="Mapa de Cuiabá e Várzea Grande com as regiões onde o Canaí mais entrega: Centro, CPA e Várzea Grande"><img id="calor" src="img/calor.webp" width="1200" height="970" alt="" loading="lazy"><img src="img/mapa.webp" width="1500" height="1212" alt="" loading="lazy"><span style="left:38%;top:41.500%">Centro</span><span style="left:60%;top:25%">CPA</span><span style="left:25%;top:66.500%">Várzea Grande</span><span style="left:42%;top:73%">Cristo Rei</span><span style="left:57%;top:60.500%">Coxipó</span><span style="left:82%;top:71.500%">Industriário</span><span style="left:91%;top:55%">Pedra 90</span></div>
+<p class="leg">Entregamos<i></i>Entregamos mais</p><a class="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Mapa © OpenStreetMap</a></div>
+<div class="dir"><p><b>A sua lanchonete fica em Cuiabá ou Várzea Grande? A gente entrega.</b> Em qualquer bairro, sem análise.</p><p>É de outra cidade da região? Mande o endereço e a gente analisa a rota.</p><a class="bt b1" href="#pedido"><svg><use href="#i-pin"/></svg>Quero receber cana</a></div></div></div>
+<div class="est" id="est"><svg viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 230C300 175 620 215 900 170S1290 60 1460 40V320H-20Z" fill="#0B2E1A"/><path id="tr" d="M1460 118C1290 140 1090 236 900 244S400 226-20 282" fill="none" stroke="#F2B233" stroke-width="7" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><img id="car2" src="img/carro.webp" width="1600" height="1150" alt="" loading="lazy"></div>
+</section>
+
+<style>
+.ped{padding-block:clamp(80px,10vw,140px) 0}
+.msg{margin-top:44px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);background:var(--mata);color:#fff;border-radius:34px;padding:clamp(24px,3.500vw,48px);gap:clamp(24px,4vw,56px)}
+.msg label,.msg legend{display:block;font:500 17px Outfit,sans-serif;margin-bottom:20px;padding:0}.msg legend{margin-bottom:8px}.msg input[type=text]{display:block;width:100%;height:58px;margin-top:8px;border:0;border-radius:17px;padding:0 18px;font:17px Inter,sans-serif;background:#fff;color:#0B2E1A}.msg input::placeholder{color:#66786c}
+.msg fieldset{border:0;padding:0;margin:0 0 20px}.cids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cids label{margin:0;position:relative}.cids input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}.cids span{display:grid;place-items:center;min-height:54px;text-align:center;border-radius:16px;background:rgba(255,255,255,.12);padding:6px;line-height:1.15;transition:background .25s}.cids input:checked+span{background:var(--limao);color:#0B2E1A}.cids input:focus-visible+span{outline:3px solid var(--sol);outline-offset:2px}
+.bal{background:#DDF6D2;color:#14251A;border-radius:24px 24px 5px 24px;padding:20px 22px;white-space:pre-line;min-height:128px;overflow-wrap:anywhere}
+.msg .acoes{margin-top:20px}.nt{color:#E0ECE1;margin-top:18px;display:flex;gap:12px;align-items:flex-start}.nt svg{width:26px;height:26px;padding:5px;border-radius:50%;background:var(--limao);color:#0B2E1A;flex:none;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:860px){.msg{grid-template-columns:minmax(0,1fr)}.msg .acoes .bt{width:100%}}
+</style>
+<section class="ped" id="pedido"><div class="w">
+<h2 class="rv">Conte onde você fica <b>e chame a gente</b></h2>
+<div class="msg rv">
+<div><label for="nome">Nome da lanchonete<input type="text" id="nome" maxlength="60" autocomplete="organization" placeholder="Ex.: Lanchonete do Zé"></label>
+<fieldset><legend>Cidade</legend><div class="cids" id="cids"><label><input type="radio" name="cid" id="cid-c" value="Cuiabá" checked><span>Cuiabá</span></label><label><input type="radio" name="cid" id="cid-v" value="Várzea Grande"><span>Várzea Grande</span></label><label><input type="radio" name="cid" id="cid-o" value="outra"><span>Outra cidade</span></label></div></fieldset>
+<label for="bairro" style="margin:0"><span id="lb">Bairro</span><input type="text" id="bairro" maxlength="80" placeholder="Ex.: Centro Norte"></label></div>
+<div><div class="bal" id="bal" aria-live="polite"></div>
+<div class="acoes"><a class="bt b1" id="env" target="_blank" rel="noopener" href="https://wa.me/"><svg><use href="#i-zap"/></svg>Enviar no WhatsApp</a><button class="bt b2" id="cop" type="button"><svg><use href="#i-cop"/></svg><span>Copiar mensagem</span></button></div>
+<p class="nt" role="status"><svg><use href="#i-ok"/></svg><span id="nt"></span></p></div>
+</div></div></section>
+
+<style>
+.duv{padding-block:clamp(80px,10vw,140px)}.duv .w{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,90px)}
+.duv h2{position:sticky;top:110px;align-self:start}
+details{border-top:1px solid var(--linha)}details:last-child{border-bottom:1px solid var(--linha)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font:500 clamp(20px,2vw,24px)/1.25 Outfit,sans-serif}summary::-webkit-details-marker{display:none}
+summary .ic{width:44px;height:44px;padding:11px;border-radius:14px;background:var(--limao);color:var(--mata);transition:transform .5s var(--mola)}details[open] summary .ic{transform:rotate(135deg)}
+details p{padding:0 64px 26px 0;color:var(--sub)}
+@media(max-width:860px){.duv .w{grid-template-columns:minmax(0,1fr)}.duv h2{position:static}details p{padding-right:0}}
+.fim{background:var(--limao);color:var(--mata);overflow:hidden}
+.fim .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:30px;align-items:center;min-height:620px}
+.fim p{font-size:20px;margin:22px 0 30px;max-width:24em}
+.dup{position:relative;height:640px}.dup img{position:absolute;width:min(72%,430px);max-width:none}.dup .v{left:2%;top:34px}.dup .f{right:-2%;top:78px}
+@media(max-width:860px){.fim .w{grid-template-columns:minmax(0,1fr);padding-top:80px;gap:0}.dup{height:112vw;max-height:560px;width:100%;max-width:480px;margin-inline:auto}.dup img{width:66%}.fim .bt{width:100%}}
+footer{background:var(--mata);color:#fff;padding-block:52px}
+footer .w{display:flex;flex-wrap:wrap;align-items:center;gap:22px 28px}footer img{width:92px;height:92px;border-radius:22px}footer strong{font:800 24px Outfit,sans-serif;display:block}footer p{color:#C9DBCC;font-size:16px}
+footer nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:4px 26px}footer nav a{color:#fff;font:500 17px Outfit,sans-serif;text-decoration:none;padding:12px 0}footer nav a:hover{color:var(--limao)}
+.flu{position:fixed;right:18px;bottom:18px;z-index:15;box-shadow:0 12px 30px rgba(4,24,12,.35);transition:transform .5s var(--mola),opacity .3s,visibility .3s}.flu.sai{transform:translateY(90px);opacity:0;visibility:hidden}
+footer .ic2{width:92px}@media(max-width:860px){footer nav{margin-left:0;width:100%}footer{padding-bottom:60px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<section class="duv" id="duvidas"><div class="w"><h2 class="rv">Ficou com <b>alguma dúvida?</b></h2><div id="faq"></div></div></section>
+<section class="fim" id="fim"><div class="w">
+<div><h2 class="rv">Coloque sua lanchonete <b>na nossa rota</b></h2><p class="rv">Mande uma mensagem e combine a primeira entrega.</p><a class="bt b3" href="#pedido"><svg><use href="#i-zap"/></svg>Quero receber cana</a></div>
+<div class="dup" id="dup"><img class="v" src="img/verso.webp" width="900" height="1350" alt="" loading="lazy"><img class="f" src="img/frente.webp" width="900" height="1350" alt="Celular com a conversa do pedido no Canaí" loading="lazy"></div>
+</div></section>
 </main>
-<footer><a href="https://canai.canaientregascgb.workers.dev/privacidade">Política de privacidade</a> · © 2026 Canaí Entregas</footer>
-</body></html>
+<footer><div class="w"><img class="ic2" src="img/logo.webp" alt="Canaí" width="92" height="92" loading="lazy"><div><strong>Cana limpa, entrega certa.</strong><p>Cuiabá, Várzea Grande e região</p></div>
+<nav aria-label="Rodapé"><a href="#cana">A cana</a><a href="#feixes">Feixes</a><a href="#como">Como funciona</a><a href="#onde">Onde entregamos</a><a href="#duvidas">Dúvidas</a></nav></div></footer>
+<a class="bt b1 flu sai" id="flu" href="#pedido"><svg><use href="#i-zap"/></svg>Pedir cana</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+// Número do WhatsApp da empresa, só dígitos com 55 e DDD. Vazio: a pessoa escolhe o contato.
+const ZAP='';
+const $=i=>document.getElementById(i),$$=q=>[...document.querySelectorAll(q)];
+// Quando tiver peso e preço, preencha kg e preco (ex.: '12 kg', 'R$ 25') que eles aparecem no cartão.
+const FX=[{n:'Feixe P',d:'Canas pequenas, já limpas.',i:'p',kg:'',preco:''},{n:'Feixe M',d:'Canas médias, já limpas.',i:'m',kg:'',preco:''},{n:'Feixe bruto',d:'Cana como sai do canavial, sem limpeza.',i:'b',kg:'',preco:''}];
+const FAQ=[['Como faço o primeiro pedido?','Mande uma mensagem com o nome e o bairro da sua lanchonete. A gente responde no WhatsApp e combina a primeira entrega com você.'],
+['Com quanto tempo preciso pedir?','No dia anterior. Assim a sua cana entra na carga do dia seguinte.'],
+['Qual é a diferença entre os feixes?','O tamanho das canas. O P tem canas pequenas e o M tem canas médias, os dois já limpos. O feixe bruto vem como sai do canavial, sem limpeza.'],
+['Quanto custa?','O valor depende do feixe. A gente informa o preço na conversa.'],
+['Como eu pago?','No Pix ou em dinheiro.'],
+['Vocês entregam no meu bairro?','Em Cuiabá e Várzea Grande, sim, em qualquer bairro. Se a sua lanchonete fica em outra cidade da região, mande o endereço e a gente analisa a rota.']];
+const FAIXA=['Cana limpa','Entrega na porta','Pedido pelo WhatsApp','Pix ou dinheiro'];
+$('faixa').innerHTML=[...FAIXA,...FAIXA,...FAIXA,...FAIXA].map(t=>`<span>${t}</span>`).join('');
+$('faq').innerHTML=FAQ.map(([p,r])=>`<details name="faq"><summary>${p}<svg class="ic"><use href="#i-mai"/></svg></summary><p>${r}</p></details>`).join('');
+$('fx').innerHTML=FX.map(f=>`<article class="rv"><div class="im"><img src="img/feixe-${f.i}.webp" width="1000" height="640" alt="${f.n} de cana" loading="lazy"></div><h3>${f.n}</h3><p>${f.d}</p>${f.kg||f.preco?`<dl>${f.kg?`<div><dt>Peso</dt><dd>${f.kg}</dd></div>`:''}${f.preco?`<div><dt>Preço</dt><dd>${f.preco}</dd></div>`:''}</dl>`:''}</article>`).join('');
+
+let e={nome:'',bairro:'',cid:'Cuiabá'};
+const texto=()=>{const o=e.cid==='outra',l=[e.bairro,o?'':e.cid].filter(Boolean).join(', '),rt=o?'Endereço':e.bairro?'Bairro':'Cidade';return'Oi, Canaí! Vi o site e quero receber cana.'+(e.nome?`\nLanchonete: ${e.nome}`:'')+(l?`\n${rt}: ${l}`:'');};
+const pinta=()=>{const o=e.cid==='outra',m=texto();$('bal').textContent=m;$('env').href='https://wa.me/'+ZAP+'?text='+encodeURIComponent(m);
+ $('lb').textContent=o?'Cidade e endereço':'Bairro';$('bairro').placeholder=o?'Ex.: Santo Antônio do Leverger, Rua...':'Ex.: Centro Norte';
+ $('nt').textContent=o?'Fora de Cuiabá e Várzea Grande, a gente analisa a rota e responde na conversa.':`Entregamos em ${e.cid} inteira, sem análise.`;};
+const G=window.gsap,ST=window.ScrollTrigger,calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,vivo=G&&ST&&!calmo;
+for(const i of['nome','bairro'])$(i).oninput=v=>{e[i]=v.target.value.trim().replace(/\s+/g,' ');pinta();};
+$('cids').onchange=v=>{e.cid=v.target.value;pinta();};
+let tp;$('cop').onclick=async()=>{const s=$('cop').querySelector('span');let r;const m=texto();try{await navigator.clipboard.writeText(m);r='Mensagem copiada';}catch{r='Selecione o texto e copie';}s.textContent=r;clearTimeout(tp);tp=setTimeout(()=>s.textContent='Copiar mensagem',2400);};
+const abre=d=>{if(d&&typeof d.nome==='string')for(const k of['nome','bairro','cid'])if(typeof d[k]==='string')e[k]=d[k];$('nome').value=e.nome;$('bairro').value=e.bairro;const x=[...$('cids').querySelectorAll('input')].find(q=>q.value===e.cid);if(x)x.checked=true;pinta();};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>e);abre();if(hot?.ready)hot.ready(abre);else abre(hot?.data);
+
+// Tela do celular acompanha o tamanho dele
+const enc=()=>{$('pl').style.transform=`scale(${$('cel').clientWidth/1000})`;};new ResizeObserver(enc).observe($('cel'));enc();
+const LI=[...$('pas').children],passo=n=>LI.forEach((l,i)=>l.classList.toggle('at',i===n));
+const sobe=()=>Math.min(0,771.75-118-18-$('cv').scrollHeight);
+const pronto=()=>{passo(2);$('dg').style.display=$('toq').style.display='none';$('cv').style.transform=`translateY(${sobe()}px)`;};
+// Rolagem suave só no clique dos links internos
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',v=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;v.preventDefault();const y=t.id==='topo'?0:t.getBoundingClientRect().top+scrollY-(['onde','como'].includes(t.id)?0:40);scrollTo({top:y,behavior:calmo?'auto':'smooth'});t.setAttribute('tabindex','-1');t.focus({preventScroll:true});}));
+// Menu some ao descer e volta ao subir; botão flutuante fora do topo e do pedido
+let ant=0;const topo=()=>{const y=scrollY,n=$('nav').classList;n.toggle('on',y>40);n.toggle('up',y>ant&&y>500);ant=y;const p=$('pedido').getBoundingClientRect(),h=innerHeight;$('flu').classList.toggle('sai',y<h*.9||[p,$('como').getBoundingClientRect(),$('onde').getBoundingClientRect(),$('duvidas').getBoundingClientRect(),$('fim').getBoundingClientRect()].some(q=>q.top<h*.9&&q.bottom>h*.1));};
+addEventListener('scroll',topo,{passive:true});topo();
+
+if(vivo){
+ G.registerPlugin(ST);document.documentElement.classList.add('anda');
+ // Título letra a letra, saindo do desfoque
+ $$('.ln').forEach(l=>{l.innerHTML=[...l.textContent].map(c=>`<i>${c}</i>`).join('');});
+ G.from('.ln i',{yPercent:55,opacity:0,filter:'blur(16px)',duration:.9,ease:'expo.out',stagger:.028,delay:.1,clearProps:'filter,opacity,transform'});
+ G.from('.hero p,.hero .acoes',{y:26,opacity:0,duration:1,ease:'expo.out',stagger:.12,delay:.65,clearProps:'opacity,transform'});
+ G.from('#carro img',{xPercent:70,yPercent:-22,scale:.72,duration:1.7,ease:'expo.out',delay:.15});
+ G.from('.o1,.o2,.o3',{y:260,duration:1.4,ease:'expo.out',stagger:.09});
+ const th={trigger:'#hero',start:'top top',end:'bottom top',scrub:.6};
+ G.to('#carro',{xPercent:-13,yPercent:9,scale:1.07,ease:'none',scrollTrigger:th});G.to('.tex',{y:90,ease:'none',scrollTrigger:th});G.to('.o1',{x:-70,ease:'none',scrollTrigger:th});G.to('.o2',{x:46,ease:'none',scrollTrigger:th});
+ // Entradas
+ $$('.rv').forEach(x=>G.from(x,{y:54,opacity:0,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:x,start:'top 90%',once:true},clearProps:'opacity,transform'}));
+ G.from('#copo i',{scale:.25,ease:'none',scrollTrigger:{trigger:'#copo',start:'top 95%',end:'center 60%',scrub:.8}});
+ G.fromTo('#copo img',{y:90,rotation:5},{y:-30,rotation:-2,ease:'none',scrollTrigger:{trigger:'#copo',start:'top bottom',end:'bottom top',scrub:.8}});
+ // Conversa e entrega
+ const v=id=>'#'+id,ap={scale:.6,opacity:0,y:18},ok={scale:1,opacity:1,y:0,duration:.5,ease:'back.out(1.7)'};
+ const cena=G.timeline({paused:true,defaults:{ease:'power2.out'}});
+ const alt=id=>$(id).offsetTop+118,larg=()=>$('loja').clientWidth;
+ const dig=(id,t)=>{cena.set('#dg',{top:()=>alt(id)+$('cv')._y,display:'flex'},t).fromTo('#dg',{opacity:0,y:8},{opacity:1,y:0,duration:.25},t).set('#dg',{display:'none'},t+1.05);};
+ $('cv')._y=0;
+ cena.set('#c1,#c3,#c4,#c5',{scale:.6,opacity:0}).set('#c2 span',{opacity:0,y:16}).set('#toq',{scale:0,opacity:0}).set('#cv',{y:0}).set('#sim',{backgroundColor:'#ffffff'}).set('#loja2',{opacity:0}).set('#sel2',{scale:0,opacity:0,transformOrigin:'20% 100%'}).call(passo,[0],0);
+ dig('c1',.5);cena.fromTo('#c1',ap,ok,1.55).to('#c2 span',{opacity:1,y:0,duration:.4,stagger:.1},2.05)
+ .call(passo,[1],3.2).fromTo('#toq',{scale:1.7,opacity:0},{scale:1,opacity:1,duration:.35},3.2).to('#toq',{scale:.7,duration:.12},3.6).to('#sim',{backgroundColor:'#D3F0BC',duration:.12},3.6).to('#toq',{scale:1.6,opacity:0,duration:.35},3.74)
+ .fromTo('#c3',ap,ok,4.05);dig('c4',4.7);cena.fromTo('#c4',ap,ok,5.75)
+ .call(passo,[2],7)
+ // o carro sai de tras do celular e desce a rua ate a porta
+ .fromTo('#vem',{x:()=>larg()*.62,y:()=>-larg()*.255,scale:.62,opacity:1},{x:0,y:0,scale:1,duration:2.9,ease:'power2.out'},7)
+ .fromTo('#vem',{rotation:0},{rotation:-1.6,duration:.18,yoyo:true,repeat:1,ease:'sine.inOut'},9.45)
+ .to('#loja2',{opacity:1,duration:.45},10.1).fromTo('#sel2',{scale:0,opacity:0},{scale:1,opacity:1,duration:.7,ease:'back.out(2)'},10.3)
+ .to('#cv',{y:()=>sobe(),duration:.6,ease:'power3.inOut'},10.4).fromTo('#c5',ap,ok,10.75);
+ cena.progress(0.0001).pause(0);
+ ST.create({trigger:'#cel',start:'top 55%',once:true,onEnter:()=>cena.play(0)});
+ $('rep').onclick=()=>{cena.invalidate().restart();};
+ G.from('#cel',{y:110,rotation:5,ease:'none',scrollTrigger:{trigger:'#como',start:'top 90%',end:'top 10%',scrub:.6}});
+ // Cidades, mapa e carro
+ G.from('#cid span',{xPercent:-10,ease:'none',scrollTrigger:{trigger:'#onde',start:'top bottom',end:'top 45%',scrub:.6}});G.from('#cid b',{xPercent:10,ease:'none',scrollTrigger:{trigger:'#onde',start:'top bottom',end:'top 45%',scrub:.6}});
+ G.fromTo('#calor',{opacity:0,scale:.86},{opacity:1,scale:1,duration:1.8,ease:'expo.out',scrollTrigger:{trigger:'#mapa',start:'top 78%',once:true},onComplete:()=>G.to('#calor',{opacity:.74,duration:1.9,ease:'sine.inOut',yoyo:true,repeat:-1})});
+ G.from('#mapa span',{opacity:0,y:12,duration:.6,stagger:.09,delay:.5,ease:'power3.out',scrollTrigger:{trigger:'#mapa',start:'top 70%',once:true}});
+ const tr=$('tr');tr.setAttribute('pathLength','1');G.set(tr,{strokeDasharray:'1 1',strokeDashoffset:1});
+ G.timeline({scrollTrigger:{trigger:'#est',start:'top 88%',once:true}}).fromTo('#car2',{x:()=>$('car2').clientWidth*1.25,y:-18},{x:0,y:0,duration:2,ease:'expo.out'},0).to(tr,{strokeDashoffset:0,duration:2.2,ease:'power2.inOut'},.2);
+ // Celulares do final
+ G.fromTo('#dup .v',{y:150,rotation:-7},{y:-26,rotation:2,ease:'none',scrollTrigger:{trigger:'#dup',start:'top bottom',end:'bottom top',scrub:.7}});G.fromTo('#dup .f',{y:260,rotation:9},{y:-50,rotation:-2,ease:'none',scrollTrigger:{trigger:'#dup',start:'top bottom',end:'bottom top',scrub:.7}});
+ // Carro acompanha o mouse
+ if(matchMedia('(hover:hover)').matches){const mx=G.quickTo('#carro img','x',{duration:.9,ease:'power3'}),my=G.quickTo('#carro img','y',{duration:.9,ease:'power3'});$('hero').addEventListener('pointermove',v=>{mx((v.clientX/innerWidth-.5)*-22);my((v.clientY/innerHeight-.5)*-12);});}
+ addEventListener('load',()=>ST.refresh());document.fonts?.ready.then(()=>ST.refresh());
+}else{pronto();$('rep').style.display='none';}
+}
+</script>
+</body>
+</html>
